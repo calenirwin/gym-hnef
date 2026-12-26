@@ -1,5 +1,9 @@
 # Hnef
 
+**[Play Toffle](https://calenirwin.com/toffle/)**, the new Copenhagen game.
+[Source, rules, tests and local setup](toffle/README.md) are in this repository.
+The research engine and original tables are documented below.
+
 Modernizing the Hnefatafl reinforcement-learning project built by Tindur
 Sigurdason and Calen Irwin for CISC-856 at Queen's University, Winter 2021.
 
@@ -102,9 +106,9 @@ no mandatory Gym, NumPy, TensorFlow, or rendering dependency. The generated acti
 supports 200 actions for mini and 2,420 for Copenhagen. Mini remains the default;
 each replay identifies its ruleset, and old mini replays remain compatible.
 
-## Static publication and retained tooling
+## Earlier static publication and retained tooling
 
-The selected product baseline is the raven/hart/king playing table in
+The earlier release uses the raven/hart/king playing table in
 `src/hnef/web/`, including its Copenhagen selector and Learn pages. Its artwork,
 UI, autosave, replay import and engine contracts are preserved.
 

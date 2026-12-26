@@ -1,0 +1,32 @@
+.norse {display:block;overflow:visible;width:100%;height:100%;pointer-events:none}
+.breath,.head,.weapon,.shield,.eyes,.boot,.fright {animation-delay:var(--phase)!important;animation-iteration-count:infinite!important;animation-timing-function:ease-in-out!important}
+.breath {transform-origin:52px 100px;animation:breathe var(--pace)}
+.head {transform-origin:51px 75px;animation:watch calc(2.6 * var(--pace))}
+.eyes {transform-origin:51px 56px;animation:blink calc(1.4 * var(--pace))}
+.weapon {transform-origin:29px 85px;animation:ready calc(1.9 * var(--pace))}
+.shield {transform-origin:68px 80px;animation:guard calc(2.3 * var(--pace))}
+.uneasy,.squint,.fright {display:none}
+[data-mood="fear"] .uneasy,[data-mood="fear"] .fright {display:inline}
+[data-mood="fear"] .brows,[data-mood="cheer"] .eyes,[data-mood="cheer"] .brows {display:none}
+[data-mood="fear"] .head {animation:tense 2.3s}
+[data-mood="fear"] .weapon {transform:rotate(-24deg) translateY(4px);animation:none}
+[data-mood="fear"] .shield {transform:translate(-6px,-5px);animation:none}
+[data-mood="fear"] .fright {animation:sweat 2.9s}
+[data-mood="bold"] .weapon,[data-mood="cheer"] .weapon,.chosen .weapon {animation:raise 1.7s}
+[data-mood="bold"] .head {animation:confident 2.9s}
+[data-mood="cheer"] .squint {display:inline}
+[data-mood="cheer"] .breath {animation:victory 1.4s}
+.chosen .breath {animation-duration:1.55s}
+.travelling .boot {animation:foot .18s}
+.travelling .boot.back {animation-delay:calc(var(--phase) + .09s)!important}
+@keyframes breathe {0%,100%{transform:translateY(1.4px)}45%{transform:translateY(-2.5px)}}
+@keyframes watch {0%,25%,53%,100%{transform:rotate(0)}35%,47%{transform:rotate(4deg) translate(1px,-1px)}76%,87%{transform:rotate(-3deg)}}
+@keyframes blink {0%,42%,46%,94%,100%{transform:scaleY(1)}44%,96%{transform:scaleY(.08)}}
+@keyframes ready {0%,52%,100%{transform:rotate(1deg)}64%,74%{transform:rotate(-11deg) translateY(-3px)}83%{transform:rotate(-7deg)}}
+@keyframes guard {0%,20%,50%,100%{transform:rotate(0)}30%,37%{transform:rotate(-12deg) translate(-2px,-4px)}}
+@keyframes raise {0%,100%{transform:rotate(-8deg) translate(-2px,-4px)}45%,65%{transform:rotate(-20deg) translate(-1px,-12px)}}
+@keyframes confident {0%,100%{transform:rotate(-6deg) translateY(-1px)}55%{transform:rotate(3deg) translateY(-4px)}}
+@keyframes tense {0%,27%,55%,100%{transform:translateY(3px) rotate(3deg)}30%,37%,45%{transform:translate(-2px,4px) rotate(1deg)}34%,41%,48%{transform:translate(1.5px,4px) rotate(4deg)}}
+@keyframes sweat {0%,30%{opacity:0}44%{transform:translateY(0);opacity:1}82%,100%{transform:translateY(16px);opacity:0}}
+@keyframes victory {0%,62%,100%{transform:translateY(0)}23%{transform:translateY(-10px)}43%{transform:translateY(2px)}}
+@keyframes foot {0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}

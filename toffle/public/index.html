@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10232e">
+<title>Toffle · Copenhagen Hnefatafl</title>
+<link rel="canonical" href="https://calenirwin.com/toffle/">
+<link rel="alternate" type="application/rss+xml" title="Calen Irwin" href="/rss.xml">
+<meta name="description" content="Play Copenhagen Hnefatafl at sea. Raid the king’s hall or lead his guard to safety in a Viking board game for one or two.">
+<link rel="icon" href="./mark.svg">
+<link rel="preload" as="image" href="./sea.webp">
+<link rel="preload" as="image" href="./oak.webp">
+<link rel="preload" as="font" type="font/woff" crossorigin href="./dm.woff">
+<link rel="stylesheet" href="./crew.css">
+<link rel="stylesheet" href="./table.css">
+<script type="module" src="./game.mjs"></script>
+</head>
+<body>
+<div class="sea" aria-hidden="true"></div>
+<canvas id="surface" aria-hidden="true"></canvas>
+<a class="skip-link" href="#main">Skip to the table</a>
+<main id="main" tabindex="-1">
+  <header>
+    <h1><img src="./mark.svg" alt="">toffle</h1>
+    <nav aria-label="Game controls">
+      <button id="audio" class="round" aria-pressed="false" data-icon="mute" aria-label="Sea sounds" title="Sea sounds"></button>
+      <button id="guide" class="round" aria-label="How to play" title="How to play" data-icon="book"></button>
+      <button id="setup" class="round" aria-label="New game" title="New game" data-icon="new"></button>
+    </nav>
+  </header>
+  <div class="status">
+    <div class="army" id="aScore" title="Raiders"><span data-icon="axe"></span><b>24</b></div>
+    <button id="turn" title="Show turn and objective">Your move</button>
+    <div class="army" id="dScore" title="Guards and king"><b>13</b><span data-icon="defend"></span></div>
+  </div>
+  <div id="stage">
+    <div id="table">
+      <div id="field">
+        <div id="board" role="grid" aria-label="Copenhagen Hnefatafl, 11 by 11"></div>
+        <div id="figures" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+  <div class="voice" id="voice" role="status" aria-atomic="true"><span id="speaker"></span><span id="line"></span></div>
+  <footer>
+    <button id="undo" class="round" data-icon="undo" aria-label="Undo" title="Undo" disabled></button>
+    <button id="level" aria-label="Difficulty and side" title="Difficulty and side"><span data-icon="sliders"></span><span id="levelName">Normal</span><span data-icon="down"></span></button>
+    <button id="hint" class="round" data-icon="bulb" aria-label="Suggest a move" title="Suggest a move"></button>
+  </footer>
+  <div class="sr" id="announce" aria-live="polite"></div>
+</main>
+<dialog id="panel" aria-labelledby="title"><div id="sheet"></div></dialog>
+<noscript><article><h2>Toffle</h2><p>Enable JavaScript to move the pieces. Raiders go first. Surround the king on four sides, or lead him to a corner as the guard.</p><a href="https://aagenielsen.dk/copenhagen_rules.php">Copenhagen rules</a></article></noscript>
+</body>
+</html>
